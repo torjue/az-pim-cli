@@ -41,6 +41,7 @@ type AzureClient struct {
 	ClientID           string
 	TenantID           string
 	AuthMethod         string
+	UnencryptedCache   bool
 }
 
 // Implementation of the GetAccessToken call
@@ -81,7 +82,7 @@ func GetAccessToken(scope string, c Client) string {
 
 // Implementation of the GetGraphAccessToken call
 func (c AzureClient) GetGraphAccessToken(scopes []string) string {
-	cachePath, err := graphTokenCachePath()
+	cachePath, err := graphTokenCachePath(c.UnencryptedCache)
 	if err != nil {
 		_error := common.Error{
 			Operation: "GetGraphAccessToken",
@@ -92,7 +93,7 @@ func (c AzureClient) GetGraphAccessToken(scopes []string) string {
 		os.Exit(1)
 	}
 
-	token, err := acquireGraphToken(c.ClientID, c.TenantID, scopes, cachePath, c.GraphAuthorityHost, c.AuthMethod)
+	token, err := acquireGraphToken(c.ClientID, c.TenantID, scopes, cachePath, c.GraphAuthorityHost, c.AuthMethod, c.UnencryptedCache)
 	if err != nil {
 		_error := common.Error{
 			Operation: "GetGraphAccessToken",

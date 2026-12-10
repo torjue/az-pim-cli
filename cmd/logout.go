@@ -15,7 +15,7 @@ var logoutCmd = &cobra.Command{
 	Use:   "logout",
 	Short: "Clear the cached sign-in used for the Entra roles/groups commands",
 	Run: func(cmd *cobra.Command, args []string) {
-		if err := pim.ClearGraphTokenCache(); err != nil {
+		if err := pim.ClearGraphTokenCache(AzureClientInstance.UnencryptedCache); err != nil {
 			slog.Error(err.Error())
 			os.Exit(1)
 		}

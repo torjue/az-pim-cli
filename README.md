@@ -43,6 +43,8 @@ This tool depends on [`az-cli`](https://learn.microsoft.com/en-us/cli/azure/) fo
 
 The first `list`/`activate` call for roles or groups opens a sign-in in your browser; a token is then cached locally, so this is only needed again once it expires.
 
+By default, the MSAL token cache is encrypted with Windows DPAPI, macOS Keychain, or a Linux Secret Service (such as GNOME Keyring or KDE Wallet). Linux requires `libsecret` and an available, unlocked Secret Service. If secure storage is unavailable, commands fail rather than falling back automatically. Use `--unencrypted-cache` to opt out and store the cache in a local file instead. That file contains sensitive tokens and is not encrypted.
+
 ##### Sign-in method
 By default, sign-in opens your system browser (`--auth-method browser`). Use `--auth-method devicecode` on machines without a local browser (e.g. over SSH).
 
@@ -83,6 +85,7 @@ Flags:
       --debug                Enable debug logging
   -h, --help                 help for az-pim-cli
       --tenant-id string     Tenant ID of your own app registration, required for Entra role/group commands (see README)
+      --unencrypted-cache   Store Entra tokens in a local unencrypted cache file
 
 Use "az-pim-cli [command] --help" for more information about a command.
 
@@ -271,6 +274,7 @@ cloud: global
 clientId: 00000000-0000-0000-0000-000000000001
 tenantId: 00000000-0000-0000-0000-000000000002
 authMethod: browser
+unencryptedCache: true
 ```
 
 #### Environment variables
@@ -282,6 +286,7 @@ export PIM_CLOUD=global
 export PIM_CLIENTID=00000000-0000-0000-0000-000000000001
 export PIM_TENANTID=00000000-0000-0000-0000-000000000002
 export PIM_AUTHMETHOD=browser
+export PIM_UNENCRYPTEDCACHE=true
 ```
 
 ### Troubleshooting

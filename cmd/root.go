@@ -22,6 +22,7 @@ var (
 	clientID            string
 	tenantID            string
 	authMethod          string
+	unencryptedCache    bool
 	AzureClientInstance pim.AzureClient
 )
 
@@ -57,6 +58,7 @@ var rootCmd = &cobra.Command{
 			ClientID:           clientID,
 			TenantID:           tenantID,
 			AuthMethod:         authMethod,
+			UnencryptedCache:   unencryptedCache,
 		}
 	},
 }
@@ -80,6 +82,7 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&clientID, "client-id", "", "Client ID of your own app registration, required for Entra role/group commands (see README)")
 	rootCmd.PersistentFlags().StringVar(&tenantID, "tenant-id", "", "Tenant ID of your own app registration, required for Entra role/group commands (see README)")
 	rootCmd.PersistentFlags().StringVar(&authMethod, "auth-method", pim.AUTH_METHOD_BROWSER, "Sign-in method for Entra role/group commands ('browser', 'devicecode')")
+	rootCmd.PersistentFlags().BoolVar(&unencryptedCache, "unencrypted-cache", false, "Store Entra tokens in a local unencrypted cache file")
 }
 
 // initConfig reads in config file and ENV variables if set.

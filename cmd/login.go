@@ -16,7 +16,7 @@ var loginCmd = &cobra.Command{
 	Short: "Sign in for the Entra roles/groups commands, replacing any cached account",
 	Run: func(cmd *cobra.Command, args []string) {
 		requireGraphCredentials()
-		if err := pim.ClearGraphTokenCache(); err != nil {
+		if err := pim.ClearGraphTokenCache(AzureClientInstance.UnencryptedCache); err != nil {
 			slog.Error(err.Error())
 			os.Exit(1)
 		}
